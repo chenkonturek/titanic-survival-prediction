@@ -1,0 +1,6 @@
+Train size: 623 (69.9%)
+Val size:   134 (15.0%)
+Test size:  134 (15.0%)
+Train survival rate: 0.384
+Val survival rate:   0.388
+Test survival rate:  0.381

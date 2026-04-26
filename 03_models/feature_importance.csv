@@ -1,0 +1,8 @@
+Feature,MeanAbsSHAP,Rank
+Sex,1.1916906,1
+Pclass,0.528661,2
+Fare,0.39613783,3
+Age,0.24475215,4
+Embarked,0.19864245,5
+FamilySize,0.14326626,6
+IsAlone,0.0,7

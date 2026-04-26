@@ -1,0 +1,64 @@
+{
+  "best_model": "XGBoost",
+  "validation": {
+    "rf_auc": 0.9225,
+    "rf_acc": 0.8507,
+    "xgb_auc": 0.9233,
+    "xgb_acc": 0.8731
+  },
+  "test": {
+    "accuracy": 0.7761,
+    "auc_roc": 0.8023,
+    "f1": 0.6739,
+    "confusion_matrix": [
+      [
+        73,
+        10
+      ],
+      [
+        20,
+        31
+      ]
+    ]
+  },
+  "top5_features": [
+    {
+      "Feature": "Sex",
+      "MeanAbsSHAP": 1.1916905641555786
+    },
+    {
+      "Feature": "Pclass",
+      "MeanAbsSHAP": 0.5286610126495361
+    },
+    {
+      "Feature": "Fare",
+      "MeanAbsSHAP": 0.3961378335952759
+    },
+    {
+      "Feature": "Age",
+      "MeanAbsSHAP": 0.24475215375423431
+    },
+    {
+      "Feature": "Embarked",
+      "MeanAbsSHAP": 0.19864244759082794
+    }
+  ],
+  "rf_best_params": {
+    "max_depth": 6,
+    "max_features": "sqrt",
+    "min_samples_split": 2,
+    "n_estimators": 100
+  },
+  "xgb_best_params": {
+    "colsample_bytree": 1.0,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "n_estimators": 100,
+    "subsample": 0.8
+  },
+  "data_splits": {
+    "train": 623,
+    "val": 134,
+    "test": 134
+  }
+}
