@@ -45,7 +45,9 @@ Five specialized subagents live in `.claude/agents/` and execute in sequence:
 
 `00_data/raw/titanic_raw.csv` — standard Titanic dataset:
 - Target: `Survived` (0/1)
-- Key features: `Pclass`, `Sex`, `Age` (has nulls), `SibSp`, `Parch`, `Fare`, `Cabin` (sparse), `Embarked`
+- Raw features: `Pclass`, `Sex`, `Age` (has nulls), `SibSp`, `Parch`, `Fare`, `Cabin` (sparse), `Embarked`, `Name`, `Ticket`
+- Engineered features (output of data-engineer): `Title` (from Name), `FamilySize`, `FamilyGroup`, `IsChild`, `FarePerPerson`
+- Age is imputed per-Title-group median (not global median) to preserve child/adult distinction
 
 ## Final Deliverables
 
