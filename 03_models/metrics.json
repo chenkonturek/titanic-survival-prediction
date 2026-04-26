@@ -1,46 +1,46 @@
 {
-  "best_model": "XGBoost",
+  "best_model": "RandomForest",
   "validation": {
-    "rf_auc": 0.9225,
-    "rf_acc": 0.8507,
-    "xgb_auc": 0.9233,
+    "rf_auc": 0.9349,
+    "rf_acc": 0.8731,
+    "xgb_auc": 0.9287,
     "xgb_acc": 0.8731
   },
   "test": {
-    "accuracy": 0.7761,
-    "auc_roc": 0.8023,
-    "f1": 0.6739,
+    "accuracy": 0.7985,
+    "auc_roc": 0.8205,
+    "f1": 0.7327,
     "confusion_matrix": [
       [
-        73,
-        10
+        70,
+        13
       ],
       [
-        20,
-        31
+        14,
+        37
       ]
     ]
   },
   "top5_features": [
     {
+      "Feature": "Title",
+      "MeanAbsSHAP": 0.1224223587173959
+    },
+    {
       "Feature": "Sex",
-      "MeanAbsSHAP": 1.1916905641555786
+      "MeanAbsSHAP": 0.11039861933283505
     },
     {
       "Feature": "Pclass",
-      "MeanAbsSHAP": 0.5286610126495361
+      "MeanAbsSHAP": 0.06182282186638881
+    },
+    {
+      "Feature": "FarePerPerson",
+      "MeanAbsSHAP": 0.0501191332284745
     },
     {
       "Feature": "Fare",
-      "MeanAbsSHAP": 0.3961378335952759
-    },
-    {
-      "Feature": "Age",
-      "MeanAbsSHAP": 0.24475215375423431
-    },
-    {
-      "Feature": "Embarked",
-      "MeanAbsSHAP": 0.19864244759082794
+      "MeanAbsSHAP": 0.03047255725895906
     }
   ],
   "rf_best_params": {
@@ -52,9 +52,9 @@
   "xgb_best_params": {
     "colsample_bytree": 1.0,
     "learning_rate": 0.05,
-    "max_depth": 4,
+    "max_depth": 3,
     "n_estimators": 100,
-    "subsample": 0.8
+    "subsample": 1.0
   },
   "data_splits": {
     "train": 623,

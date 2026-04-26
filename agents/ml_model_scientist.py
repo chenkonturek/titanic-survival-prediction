@@ -26,7 +26,10 @@ OUT_DIR = "/Users/chen/PycharmProjects/claude-demo/titanic_project/03_models"
 os.makedirs(OUT_DIR, exist_ok=True)
 
 RANDOM_STATE = 42
-FEATURES = ["Pclass", "Sex", "Age", "Fare", "Embarked", "FamilySize", "IsAlone"]
+FEATURES = [
+    "Pclass", "Sex", "Age", "Fare", "FarePerPerson",
+    "Embarked", "FamilySize", "FamilyGroup", "IsChild", "Title"
+]
 TARGET = "Survived"
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -143,9 +146,14 @@ explainer = shap.TreeExplainer(best_model)
 # Compute on full training set for stable SHAP estimates
 shap_values = explainer.shap_values(X_train)
 
-# For binary classifiers, shap_values may be a list [class0, class1]
+# Handle SHAP output shapes across library versions:
+#   list of 2 arrays (n_samples, n_features)  — older shap + RF
+#   3D array (n_samples, n_features, n_classes) — newer shap + RF
+#   2D array (n_samples, n_features)           — XGBoost
 if isinstance(shap_values, list):
-    shap_vals_class1 = shap_values[1]   # positive class
+    shap_vals_class1 = shap_values[1]
+elif shap_values.ndim == 3:
+    shap_vals_class1 = shap_values[:, :, 1]
 else:
     shap_vals_class1 = shap_values
 

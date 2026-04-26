@@ -2,7 +2,7 @@
 
 Binary classification pipeline predicting passenger survival on the Titanic using a multi-agent data science workflow.
 
-**Best model:** XGBoost — 77.6% accuracy, AUC-ROC 0.80 on held-out test set.
+**Best model:** Random Forest — 79.9% accuracy, AUC-ROC 0.82 on held-out test set.
 
 ## Quick Start
 
@@ -32,19 +32,19 @@ Five agents execute in sequence:
 
 | Rank | Feature | Mean \|SHAP\| |
 |---|---|---|
-| 1 | Sex | 1.192 |
-| 2 | Pclass | 0.529 |
-| 3 | Fare | 0.396 |
-| 4 | Age | 0.245 |
-| 5 | Embarked | 0.199 |
+| 1 | Title | 0.122 |
+| 2 | Sex | 0.110 |
+| 3 | Pclass | 0.062 |
+| 4 | FarePerPerson | 0.050 |
+| 5 | Fare | 0.030 |
 
 ## Results
 
 | Metric | Value |
 |---|---|
-| Accuracy | 77.6% |
-| AUC-ROC | 0.802 |
-| F1 (survived) | 0.674 |
+| Accuracy | 79.9% |
+| AUC-ROC | 0.821 |
+| F1 (survived) | 0.733 |
 
 Data split: 70% train / 15% validation / 15% test, stratified, `random_state=42`.
 
